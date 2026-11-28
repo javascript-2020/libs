@@ -1442,7 +1442,8 @@
                     if(fn){
                           await fn({mod});
                     }
-                    complete();
+                    
+                    await mod.complete();
                     
               }//complete
               
