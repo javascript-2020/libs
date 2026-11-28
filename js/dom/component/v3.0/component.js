@@ -1162,7 +1162,7 @@
                                 }
                                                                                 //  call complete of sub mod's
                                 var mod2    = mod.child.find(o=>o.name===name);
-                                mod2.complete();
+                                await mod2.complete();
                                 
                           })
                     );
@@ -1423,22 +1423,26 @@
               }
               
               
-              function complete(){
+              async function complete(){
                                                                                 debug('init_hdr.complete',typeof ready);
-                                                                                
+                    var fn;
                     switch('function'){
                     
-                      case typeof mod.onReady   : mod.onReady({mod});        break;
-                      case typeof mod.onready   : mod.onready({mod});        break;
-                      case typeof mod.ready     : mod.ready({mod});          break;
-                      case typeof mod.start     : mod.start({mod});          break;
+                      case typeof mod.onReady   : fn=mod.onReady;        break;
+                      case typeof mod.onready   : fn=mod.onready;        break;
+                      case typeof mod.ready     : fn=mod.ready;          break;
+                      case typeof mod.start     : fn=mod.start;          break;
                       
-                      case typeof onReady       : onReady({mod});            break;
-                      case typeof onready       : onready({mod});            break;
-                      case typeof ready         : ready({mod});              break;
-                      case typeof start         : start({mod});              break;
+                      case typeof onReady       : fn=onReady;            break;
+                      case typeof onready       : fn=onready;            break;
+                      case typeof ready         : fn=ready;              break;
+                      case typeof start         : fn=start;              break;
                       
                     }//switch
+                    if(fn){
+                          await fn({mod});
+                    }
+                    complete();
                     
               }//complete
               
