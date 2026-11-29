@@ -1142,7 +1142,7 @@
         
         $.get_text    = function(node){
         
-              var txt   = [...node.childNodes].filter(node=>node.nodeType==Node.TEXT_NODE).map(node => node.textContent).join('').trim();
+              var txt   = [...node.childNodes].filter(node=>node.nodeType==Node.TEXT_NODE).map(node=>node.textContent).join('').trim();
               return txt;
               
         }//get_text
