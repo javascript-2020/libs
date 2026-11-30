@@ -126,13 +126,20 @@
         }//init
         
         
+        obj.init.complete   = function(){
+        
+              createviewport();
+              
+        }//complete
+        
+        
   //:
   
   
         obj.initdom   = async function(){
                                                                                 debug('initdom');
                                                                                 
-              await createviewport();
+              //await createviewport();
               
               host.style.display                      = '';
               
