@@ -1094,6 +1094,7 @@
                     var params    = Object.assign({},mod_root.base,mod.base,...initmod);
                     fn.forEach(fn=>{
                     
+                          if(!fn)return;
                           if(typeof fn!='function'){
                                 if(typeof fn.initmod!='function'){
                                       return;
