@@ -1267,7 +1267,7 @@
                     if(css){
                           style.sheet.insertRule(css);
                     }else{
-                          console.log(sel,'not found');
+                                                                                //console.log(sel,'not found');
                     }
                     
               }//for
