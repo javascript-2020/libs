@@ -1180,8 +1180,8 @@
                           
                     }//catch
                     if(err){
-                                                                                console.log(err);
-                                                                                console.log(i,stylesheet,stylesheet.href,stylesheet.ownerNode);
+                                                                                //console.log(err);
+                                                                                //console.log(i,stylesheet,stylesheet.href,stylesheet.ownerNode);
                     }else{
                     
                           var nj             = rules.length;
