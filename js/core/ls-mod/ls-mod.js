@@ -133,7 +133,7 @@ function localstoragemod(){
                           var value   = JSON.parse(str);
                           
                     }//try
-                    catch(erre){
+                    catch(err2){
                     
                           err   = err2;
                           
