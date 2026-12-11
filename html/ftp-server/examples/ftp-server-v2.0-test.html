@@ -1,0 +1,137 @@
+
+
+
+<html>
+
+      <head>
+      
+      
+      
+            <script src='https://libs.ext-code.com/js/dom/component/v3.0/component.js?hdr'></script>
+            
+            <script init>
+                                                                                console.clear();
+                                                                                console.log('ftp-server test');
+                                                                                console.log();
+                                                                                console.json=v=>console.log(JSON.stringify(v,null,4));
+                                                                                
+        var menu;
+        
+        var ftpserver;
+        var log;
+        var con;
+        
+        
+  //:
+  
+  
+        async function ready(){
+                                                                                console.log('init');
+              menu            = menumod();
+              
+              ftpserver       = mod['ftp-server'];
+              log             = mod['log-mod'];
+              con             = mod['web-console'];
+              
+              
+              ftpserver.initmod({ext,$,datatype,menu,log});
+              ftpserver.load.complete   = complete.load;
+              ftpserver.save.complete   = complete.save;
+              
+              
+              initdom(document.body);
+              
+              
+        }//init
+        
+        
+            </script init>
+            
+            <style>
+  html
+    {font-family:arial}
+  body
+    {margin:20px;display:flex;flex-direction:column;gap:20px}
+    
+  .icon
+    {border:1px solid gray;border-radius:3px;box-sizing:border-box;width:32px;height:32px;cursor:pointer}
+    
+            </style>
+            
+      </head>
+      
+      
+      <body>
+      
+            <h3>
+                  ftp-server v2.0 test
+            </h3>
+            
+            
+            <div style='position:relative'>
+            
+                  <ftp-server component v2.0></ftp-server>
+                  
+            </div>
+            
+            
+            <log-mod component></log-mod>
+            
+            <web-console component></web-console>
+            
+      </body>
+      
+      <script>
+      
+      
+        var complete    = {};
+        
+        
+  //:
+  
+  
+        function initdom(rootnode){
+                                                                                console.log('initdom');
+              var root    = rootnode;
+              
+              
+              ftpserver.initdom();
+              
+              
+              log.initdom();
+              con.initdom();
+              
+              
+              con.log('ready');
+              
+              
+        }//initdom
+        
+        
+  //:
+  
+  
+        complete.load   = function(file,txt){
+        
+              con.log('https-file-test : load');
+              con.json(file);
+              con.log(txt);
+              
+        }//load
+        
+        
+        complete.save   = function(file,confirm=true){
+        
+              con.log('save '+file.filename);
+              
+        }//save
+        
+        
+      </script>
+      
+</html>
+
+
+
+
+
