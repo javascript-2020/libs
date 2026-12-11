@@ -278,7 +278,7 @@
         
               mod.initmod(obj);
                                                                                 debug=eval(debug.mod);
-                                                                                debug(obj.version);
+                                                                                debug('init',obj.version);
                                                                                 
               filenav                   = mod['file-nav'];
               
@@ -299,7 +299,7 @@
   
   
         obj.initdom   = function(){
-        
+                                                                                debug('initdom');
               //root                                              = $.$(rootnode,'ftp-server');
               shadow                                            = host.shadowRoot;
               
