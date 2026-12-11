@@ -168,6 +168,15 @@
                               <input id=password value='hello@example.com' class=value spellcheck=false autocomplete=off>
                         </div>
                         
+                        <div id=base-root class=field>
+                              <label>
+                                    base
+                              </label>
+                              <img class=copy>
+                              <img class=paste>
+                              <input id=base value='/Internal shared storage/' class=value spellcheck=false autocomplete=off>
+                        </div>
+                        
                         <div id=secure-root class=field>
                               <label>
                                     secure
@@ -257,6 +266,9 @@
         ui.rd           = {};
         ui.proxy        = {};
         ui.ftp          = {};
+        
+        
+        
         
         var rd          = {};
         var btn         = {};
@@ -356,6 +368,7 @@
               ui.ftp.port                                       = $(ui.ftp.root,'#port');
               ui.ftp.user                                       = $(ui.ftp.root,'#user');
               ui.ftp.password                                   = $(ui.ftp.root,'#password');
+              ui.ftp.base                                       = $(ui.ftp.root,'#base')
               ui.ftp.secure                                     = $(ui.ftp.root,'#secure');
               
               $(ui.ftp.root,'[value=connect]').onclick          = btn.ftp.connect;
@@ -629,6 +642,12 @@
         }//ftp.password
         
         
+        set.ftp.base    = function(v){
+        
+              ui.ftp.base.value   = v;
+              
+        }//base
+        
         set.ftp.secure    = function(v){
         
               ui.ftp.secure.checked   = !!v;
@@ -662,6 +681,10 @@
   
         load.ui   = async function(url,path,filename){
                                                                                 debug('load.ui',url,path,filename);
+              var base        = ui.ftp.base.value;
+              if(!base.endsWith('/'))base += '/';
+              path            = base+path;
+              
               var title       = `${url}\n${path}\n${filename}`;
               
 /*
@@ -730,7 +753,12 @@
         
         save.ui   = async function(url,path,filename){
         
+              var base        = ui.ftp.base.value;
+              if(!base.endsWith('/'))base += '/';
+              path            = base+path;
+              
               var title       = `${url}\n${path}\n${filename}`;
+              
               
 /*
               var file            = filemod.new({
@@ -1039,6 +1067,8 @@
   //:
   
   
+/*
+
         function debug(...args){
         
               if(!df && !obj.df)return;
@@ -1051,19 +1081,20 @@
               
         }//debug
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+*/
+
+
+
+
+
+
+
+
+
   return obj;
   
-})//ftp_server
+//ftp_server
+})
 
       </script>
       
