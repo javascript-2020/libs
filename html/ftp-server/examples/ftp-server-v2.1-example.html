@@ -17,7 +17,7 @@
                                                                                 
         var menu;
         
-        var ftpserver;
+        var ftp;
         var log;
         var con;
         
@@ -29,17 +29,24 @@
                                                                                 console.log('init');
               menu            = menumod();
               
-              ftpserver       = mod['ftp-server'];
+              ftp             = mod['ftp-server'];
               log             = mod['log-mod'];
               con             = mod['web-console'];
               
               
-              ftpserver.initmod({ext,$,datatype,menu,log});
-              ftpserver.load.complete   = complete.load;
-              ftpserver.save.complete   = complete.save;
+              ftp.load.complete   = complete.load;
+              ftp.save.complete   = complete.save;
               
               
               initdom(document.body);
+              
+              
+              ftp.set.ftp.host('192.168.8.159');
+              ftp.set.ftp.user('admin-2233');
+              ftp.set.ftp.pass('admin-2233');
+              
+              
+              con.log('ready');
               
               
         }//init
@@ -93,16 +100,6 @@
         function initdom(rootnode){
                                                                                 console.log('initdom');
               var root    = rootnode;
-              
-              
-              ftpserver.initdom();
-              
-              
-              log.initdom();
-              con.initdom();
-              
-              
-              con.log('ready');
               
               
         }//initdom
