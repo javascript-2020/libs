@@ -213,10 +213,9 @@
         version   : 'v2.1'
   };
   
-        var df=false,did='ftp-server'
-        ;
+        var df=false,did='ftp-server';
         
-        var ext,$,datatype,menu,source,log
+        var ext,$,datatype,menu,source,log,debug
         ;
         
         obj.initmod   = function(...list){
@@ -229,6 +228,7 @@
                     menu          = mod.rd(params,'menu',menu);
                     source        = mod.rd(params,'source',source);
                     log           = mod.rd(params,'log',log);
+                    debug         = mod.rd(params,'debug',debug);
                     
               });
               
@@ -263,6 +263,10 @@
         btn.ftp         = {};
         var file        = {};
         var dir         = {};
+        var set         = {};
+        obj.set         = set;
+        set.ftp         = {};
+        
         
         
         
@@ -273,6 +277,7 @@
         obj.init    = async function(){
         
               mod.initmod(obj);
+                                                                                debug=eval(debug.mod);
                                                                                 debug(obj.version);
                                                                                 
               filenav                   = mod['file-nav'];
@@ -575,6 +580,44 @@
               }
               
         }//status
+        
+        
+  //:
+  
+  
+        set.ftp.host    = function(v){
+        
+              ui.ftp.host.value   = v;
+              
+        }//ftp.host
+        
+        
+        set.ftp.port    = function(v){
+        
+              ui.ftp.port.value   = v;
+              
+        }//ftp.port
+        
+        
+        set.ftp.user    = function(v){
+        
+              ui.ftp.user.value   = v;
+              
+        }//user
+        
+        
+        set.ftp.password    = function(v){
+        
+              ui.ftp.password   = v;
+              
+        }//ftp.password
+        
+        
+        set.ftp.secure    = function(v){
+        
+              ui.ftp.secure.checked   = !!v;
+              
+        }//ftp.secure
         
         
   //:
