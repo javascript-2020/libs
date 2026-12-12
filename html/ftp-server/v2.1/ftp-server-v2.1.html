@@ -224,12 +224,12 @@
   
         var df=true,did='ftp-server';
         
-        var ext,$,datatype,menu,source,log,debug
+        var ext,$,datatype,menu,source,log,debug,filemod
         ;
         
-        obj.initmod   = function(...list){
+        obj.initmod   = function(...args){
         
-              list.forEach(params=>{
+              args.forEach(params=>{
               
                     ext           = mod.rd(params,'ext',ext);
                     $             = mod.rd(params,'$',$);
@@ -238,6 +238,7 @@
                     source        = mod.rd(params,'source',source);
                     log           = mod.rd(params,'log',log);
                     debug         = mod.rd(params,'debug',debug);
+                    filemod       = mod.rd(params,'filemod',filemod);
                     
               });
               
@@ -409,11 +410,14 @@
                                                                                 debug('btn.quit');
               var url   = ui.url.value;
               
-              var res   = await fetch(url+'quit');
-              var txt   = await res.text();
-              
-              log(txt);
-              
+              var {blob,error}    = await send(url+'quit');
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              var txt   = await blob.text();
+                                                                                log.ok(txt);
+                                                                                
         }//quit
         
         
@@ -421,8 +425,8 @@
                                                                                 debug('btn.download');
               var zip   = {
                     'ftp-proxy-server'   :{directory:{
-                          'package.json'          : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy-server/package.json'}}},
-                          'ftp-proxy-server.js'   : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy-server/ftp-proxy-server.js'}}},
+                          'package.json'          : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy/package.json'}}},
+                          'ftp-proxy-server.js'   : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy/ftp-proxy.js'}}},
                     }}
               };
               
@@ -434,7 +438,8 @@
         btn.load    = function(){
                                                                                 debug('btn.load');
               if(filenav.cur.type!=='file'){
-                    alert('no file selected');
+                                                                                debug('no file');
+                                                                                log.orange('no file selected');
                     return;
               }
               
@@ -450,10 +455,10 @@
         btn.save    = async function(){
                                                                                 debug('btn.save');
               if(filenav.cur.type!=='file'){
-                    alert('no file selected');
+                                                                                debug('no file');
+                                                                                log.orange('no file selected');
                     return;
               }
-              
               
               var url         = ui.url.value;
               var path        = filenav.cur.path;
@@ -466,16 +471,7 @@
         
         btn.update   = function(){
                                                                                 debug('btn.update');
-/*
-              var url       = ui.url.value;
-              var auth      = ui.auth.value;
-              
               var path      = filenav.path;
-                                                                                debug(url,auth,path);
-              filenav.server.readdir(url,auth,path);
-*/
-              var path      = filenav.path;
-              
               dir.read(path);
               
         }//update
@@ -487,19 +483,34 @@
         
         btn.ftp.connect   = async function(){
                                                                                 debug('ftp.connect');
-              var host        = ui.ftp.host.value;
-              var port        = ui.ftp.port.value;
-              var user        = ui.ftp.user.value;
-              var password    = ui.ftp.password.value;
-              var secure      = ui.ftp.secure.checked;
+              var host              = ui.ftp.host.value;
+              var port              = ui.ftp.port.value;
+              var user              = ui.ftp.user.value;
+              var password          = ui.ftp.password.value;
+              var secure            = ui.ftp.secure.checked;
                                                                                 debug(host,port,user,password,secure);
-              var json        = {host,port,user,password,secure};
-              var body        = JSON.stringify(json);
+              var json              = {host,port,user,password,secure};
+              var body              = JSON.stringify(json);
               
-              var url         = ui.url.value;
-              var auth        = ui.auth.value;
+              var url               = ui.url.value;
+              var auth              = ui.auth.value;
               
-              var headers     = {auth,mode:'connect'};
+              var headers           = {auth,mode:'connect'};
+              
+              var {blob,error}      = await send(url,{headers,body});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
+              var txt               = await blob.text();
+              var {json,error}      = json_parse(txt);
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
+              /*
               var err;
               try{
               
@@ -519,11 +530,14 @@
               }
               
               var json    = await res.json();
+              */
+              
+              
               if(json.error){
                                                                                 debug(json.error);
-                    log.red(json.error);
+                                                                                log.red.pin(json.error);
               }else{
-                    log.green(json.ok);
+                                                                                log.green(json.ok);
               }
               
         }//connect
@@ -536,6 +550,20 @@
               
               var headers     = {auth,mode:'disconnect'};
               
+              var {blob,error}    = await send(url,{headers});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              var txt             = await blob.text();
+              var {json,error}    = json_parse(txt);
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
+              
+              /*
               var err;
               try{
               
@@ -555,12 +583,15 @@
               }
               
               var json    = await res.json();
+              */
+              
+              
               if(json.error){
                                                                                 debug(json.error);
-                    log.red(json.error);
+                                                                                log.red.pin(json.error);
               }else{
                                                                                 debug(json.ok);
-                    log.green(json.ok);
+                                                                                log.green(json.ok);
               }
               
         }//desconnect
@@ -568,11 +599,25 @@
         
         btn.ftp.status    = async function(){
                                                                                 debug('ftp.status');
-              var url         = ui.url.value;
-              var auth        = ui.auth.value;
+              var url               = ui.url.value;
+              var auth              = ui.auth.value;
               
-              var headers     = {auth,mode:'status'};
+              var headers           = {auth,mode:'status'};
               
+              var {blob,error}      = await send(url,{headers});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              var txt               = await blob.text();
+              var {json,error}      = json_parse(txt);
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
+              
+              /*
               var err;
               try{
               
@@ -592,12 +637,15 @@
               }
               
               var json    = await res.json();
+              */
+              
+              
               if(json.error){
                                                                                 debug(json.error);
-                    log.red(json.error);
+                                                                                log.red.pin(json.error);
               }else{
                                                                                 debug(json.ok);
-                    log.green(json.ok);
+                                                                                log.green(json.ok);
               }
               
         }//status
@@ -695,7 +743,7 @@
                                                                                 console.log(arguments);
               path   += filename;
               dir.read(path);
-              //return false;
+              return false;
               
         }//dblclick
         
@@ -715,14 +763,21 @@
               }
               
               url               = url+base+path;
-              var {txt,error}   = await send(url,{headers});
+              var {blob,error}   = await send(url,{headers});
               if(error){
                                                                                 console.log(error);
                     log.red.pin(error);
                     return;
               }
               
-              var {files,dirs}    = JSON.parse(txt);
+              var txt             = await blob.text();
+              var {json,error}    = json_parse(txt);
+              if(error){
+                    log.red.pin(error);
+                    return;
+              }
+              var {files,dirs}    = json;
+              
               filenav.display(path,dirs,files);
               
         }//read
@@ -734,42 +789,13 @@
         load.ui   = async function(url,path,filename){
                                                                                 debug('load.ui',url,path,filename);
               var base        = ui.ftp.base.value;
-              if(!base.endsWith('/'))base += '/';
+              if(!base.endsWith('/')){
+                    base     += '/';
+              }
               path            = base+path;
               
-              var title       = `${url}\n${path}\n${filename}`;
               
-/*
-              var file            = filemod.new({
-              
-                    filetype    : filetype,
-                    abs         : path,
-                    path        : path,
-                    name        : filename,
-                    
-                    kind        : 'file',
-                    size        : null,
-                    ctime       : null,
-                    mtime       : null,
-                    atime       : null,
-                    
-                    title       : title,
-                    icon        : icon.src
-                    
-              });
-              
-              file.url    = url;
-              
-*/
-
-              var file        = {};
-              file.type       = typename;
-              file.url        = url;
-              file.path       = path;
-              file.filename   = filename;
-              file.name       = filename;
-              file.title      = title;
-              file.icon       = icon.src;
+              var file        = newfile({url,path,filename});
               
               var result      = await load(file);
               if(result===false){
@@ -782,35 +808,121 @@
         }//ui
         
         
+        save.ui   = async function(url,path,filename){
+        
+              var base          = ui.ftp.base.value;
+              if(!base.endsWith('/')){
+                    base       += '/';
+              }
+              path              = base+path;
+              
+              
+              var file          = newfile({url,path,filename});
+              
+              var blob          = await source();
+              
+              var result        = await save(file,blob);
+              if(result===false){
+                    return;
+              }
+              
+              obj.save.complete(file);
+              
+        }//ui
+        
+        
+  //:
+  
+  
         obj.load    = function(file){return load(file)}   //d
         
         async function load(file){
                                                                                 debug('load');
                                                                                 debug(file);
-              var url         = file.url;
-              var path        = file.path;
-              var filename    = file.filename;
-              var full        = url+path+filename;
+              var url           = file.url;
+              var path          = file.path;
+              var filename      = file.filename;
+              var full          = url+path+filename;
                                                                                 debug('load',full);
-              var result    = await loadfile(full);
+              var result        = await loadfile(full);
+              
               if(result===false){
                     return false;
               }
-              var blob   = result;
               
+              var blob          = result;
               return blob;
               
         }//load
         
         
-        save.ui   = async function(url,path,filename){
+        obj.save    = function(file,blob){return save(file,blob)}   //d
         
-              var base        = ui.ftp.base.value;
-              if(!base.endsWith('/'))base += '/';
-              path            = base+path;
+        async function save(file,blob){
+        
+              var url         = file.url;
+              var path        = file.path;
+              var filename    = file.name;
+              var full        = url+path+filename;
+                                                                                //console.log('save',full);
+              var result    = await savefile(full,blob);
+              if(result===false){
+                    return false;
+              }
+                                                                                //allow containing module to display confirmation
+              //obj.save.complete(file);
               
+              return true;
+              
+        }//save
+        
+        
+  //:
+  
+  
+        obj.clear   = function(){
+        }//clear
+        
+        
+        obj.export    = function(cur){
+        
+              var file        = {};
+              file.type       = typename;
+              file.path       = cur.url;
+              return file;
+              
+        }//export
+        
+        
+  //:
+  
+  
+        function json_parse(txt){
+        
+              var err;
+              try{
+              
+                    var json    = JSON.parse(txt);
+                    
+              }//try
+              catch(err2){
+              
+                    err   = err2;
+                    
+              }//catch
+              if(err){
+                                                                                console.error(err);
+                    var error   = err.message;
+                    return {error};
+              }
+              return {json};
+              
+        }//json_parse
+        
+        
+        function newfile({url,path,filename}={}){
+        
               var title       = `${url}\n${path}\n${filename}`;
-              
               
 /*
               var file            = filemod.new({
@@ -846,58 +958,14 @@
               file.icon           = icon.src;
               
               
-              var blob        = await source();
-              
-              var result      = await save(file,blob);
-              if(result===false){
-                    return;
-              }
-              
-              //obj.save.complete ?
-              
-        }//ui
-        
-        
-        obj.save    = function(file,blob){return save(file,blob)}   //d
-        
-        async function save(file,blob){
-        
-              var url         = file.url;
-              var path        = file.path;
-              var filename    = file.name;
-              var full        = url+path+filename;
-                                                                                //console.log('save',full);
-              var result    = await savefile(full,blob);
-              if(result===false){
-                    return false;
-              }
-              
-              obj.save.complete(file);
-              
-              return true;
-              
-        }//save
-        
-        
-        obj.clear   = function(){
-        }//clear
-        
-        
-        obj.export    = function(cur){
-        
-              var file        = {};
-              file.type       = typename;
-              file.path       = cur.url;
               return file;
               
-        }//export
+              
+        }//newfile
         
         
-  //:
-  
-  
         async function loadfile(url){
-        
+                                                                                debug('loadfile');
               var headers     = {mode:'load'};
               
               if(ui['auth-chk'].checked){
@@ -905,6 +973,16 @@
                     headers.auth    = auth;
               }
               
+              
+              var {blob,error}    = await send(url,{headers});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
+              
+              
+              /*
               var err;
               try{
               
@@ -928,6 +1006,8 @@
               }
               
               var blob    = await res.blob();
+              */
+              
               return blob;
               
         }//loadfile
@@ -944,6 +1024,15 @@
               
               var body      = blob;
               
+              
+              var {blob,error]    = await send(url,{headers,body});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
+              
+              /*
               var err;
               try{
               
@@ -967,6 +1056,9 @@
               }
               
               var blob    = await res.blob();
+              */
+              
+              
               return blob;
               
         }//save
@@ -1005,8 +1097,8 @@
                     var error   = await res.text();
                     return {error};
               }
-              var txt   = await res.text();
-              return {txt};
+              var blob   = await res.blob();
+              return {blob};
               
         }//send
         
