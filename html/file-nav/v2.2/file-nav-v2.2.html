@@ -573,10 +573,14 @@
               
               var result;
               if(typeof(obj[type][name])=='function'){
+              
                     result    = await obj[type][name].apply(null,args);
-                    if(result===false){
+                    
+                    if(!result){
+                    //if(result===false){
                           return false;
                     }
+                    
               }
               
               var url;
