@@ -683,7 +683,7 @@
   //:
   
   
-        dir.read    = function(path,filename){
+        dir.read    = async function(path,filename){
                                                                                 debug('dir.read');
                                                                                 console.log(arguments);
                                                                                 return;
@@ -956,7 +956,7 @@
   //:
   
   
-        function send(url,{headers={},body=null}){
+        async function send(url,{headers={},body=null}){
         
               var opts            = {};
               opts.headers        = headers;
