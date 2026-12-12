@@ -31,6 +31,7 @@
               menu            = menumod();
               
               ftp             = mod['ftp-server'];
+              ftp.df          = true;
               log             = mod['log-mod'];
               con             = mod['web-console'];
               
@@ -109,11 +110,11 @@
   //:
   
   
-        complete.load   = function(file,txt){
+        complete.load   = function(file,blob){
         
               con.log('https-file-test : load');
               con.json(file);
-              con.log(txt);
+              con.log(blob);
               
         }//load
         
