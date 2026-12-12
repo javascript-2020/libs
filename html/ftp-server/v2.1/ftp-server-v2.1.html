@@ -300,6 +300,7 @@
               filenav.rd.params         = rd.params;
               filenav.file.click        = file.click;
               filenav.file.dblclick     = file.dblclick;
+              filenav.dir.read          = dir.read;
               
               await mod.auto();
               
@@ -663,6 +664,9 @@
         }//menu_callback
         
         
+  //:
+  
+  
         file.click    = function(path,filename){
                                                                                 debug('file.click',path,filename);
         }//click
@@ -674,6 +678,35 @@
               load.ui(url,path,filename);
               
         }//dblclick
+        
+        
+  //:
+  
+  
+        dir.read    = function(path,filename){
+                                                                                debug('dir.read');
+                                                                                console.log(arguments);
+                                                                                return;
+              var url         = ui.url.value;
+              
+              var base        = ui.ftp.base.value;
+              if(!base.endsWith('/'))base += '/';
+              
+              var headers     = {mode:'dir.read'};
+              if(ui['auth-chk'].checked){
+                    var auth        = ui.auth.value;
+                    headers.auth    = auth;
+              }
+              
+              url              += base+path;
+              var {txt,error}   = await send(url,{headers});
+              if(error){
+              }
+              
+              var {files,dirs}    = JSON.parse(txt);
+              filenav.display(path,dirs,files);
+              
+        }//read
         
         
   //:
@@ -918,6 +951,45 @@
               return blob;
               
         }//save
+        
+        
+  //:
+  
+  
+        function send(url,{headers={},body=null}){
+        
+              var opts            = {};
+              opts.headers        = headers;
+              opts.method         = 'get';
+              if(body){
+                    opts.method   = 'post';
+                    opts.body     = body;
+              }
+              
+              var err;
+              try{
+              
+                    var res   = await fetch(url,opts);
+                    
+              }//try
+              catch(err2){
+              
+                    err   = err2;
+                    
+              }//catch
+              if(err){
+                                                                                console.error(err);
+                    var error   = err.message;
+                    return {error};
+              }
+              if(!res.ok){
+                    var error   = await res.text();
+                    return {error};
+              }
+              var txt   = await res.text();
+              return {txt};
+              
+        }//send
         
         
   //:
