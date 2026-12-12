@@ -860,12 +860,12 @@
         
         async function save(file,blob){
         
-              var url         = file.url;
-              var path        = file.path;
-              var filename    = file.name;
-              var full        = url+path+filename;
+              var url           = file.url;
+              var path          = file.path;
+              var filename      = file.name;
+              var full          = url+path+filename;
                                                                                 //console.log('save',full);
-              var result    = await savefile(full,blob);
+              var result        = await savefile(full,blob);
               if(result===false){
                     return false;
               }
