@@ -693,6 +693,7 @@
                                                                                 console.log(arguments);
               path   += filename;
               dir.read(path);
+              return false;
               
         }//dblclick
         
@@ -714,7 +715,7 @@
               url               = url+base+path;
               var {txt,error}   = await send(url,{headers});
               if(error){
-                    console.log(error);
+                                                                                console.log(error);
                     return;
               }
               
