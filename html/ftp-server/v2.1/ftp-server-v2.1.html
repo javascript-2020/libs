@@ -689,6 +689,14 @@
   //:
   
   
+        dir.dblclick    = function(path,filename){
+                                                                                debug('dir.dblclick');
+              path   += filename+'/';
+              dir.read(path);
+              
+        }//dblclick
+        
+        
         dir.read    = async function(path){
                                                                                 debug('dir.read');
                                                                                 console.log(arguments);
