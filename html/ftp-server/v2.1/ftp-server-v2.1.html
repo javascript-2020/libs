@@ -718,6 +718,7 @@
               var {txt,error}   = await send(url,{headers});
               if(error){
                                                                                 console.log(error);
+                    log.red.pin(error);
                     return;
               }
               
