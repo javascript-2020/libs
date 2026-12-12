@@ -703,7 +703,7 @@
                     headers.auth    = auth;
               }
               
-              url              += base+path;
+              url               = url+base+path;
               var {txt,error}   = await send(url,{headers});
               if(error){
                     console.log(error);
@@ -972,7 +972,7 @@
                     opts.method   = 'post';
                     opts.body     = body;
               }
-              
+                                                                                debug('send',url);
               var err;
               try{
               
