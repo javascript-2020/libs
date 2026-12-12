@@ -465,11 +465,17 @@
         
         btn.update   = function(){
                                                                                 debug('btn.update');
+/*
               var url       = ui.url.value;
               var auth      = ui.auth.value;
+              
               var path      = filenav.path;
                                                                                 debug(url,auth,path);
               filenav.server.readdir(url,auth,path);
+*/
+              var path      = filenav.path;
+              
+              dir.read(path);
               
         }//update
         
@@ -683,10 +689,9 @@
   //:
   
   
-        dir.read    = async function(path,filename){
+        dir.read    = async function(path){
                                                                                 debug('dir.read');
                                                                                 console.log(arguments);
-                                                                                return;
               var url         = ui.url.value;
               
               var base        = ui.ftp.base.value;
