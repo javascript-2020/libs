@@ -1015,17 +1015,17 @@
         
         async function savefile(url,blob){
         
-              var headers   = {mode:'save'};
+              var headers               = {mode:'save'};
               
               if(ui['auth-chk'].checked){
-                    var auth        = ui.auth.value;
-                    headers.auth    = auth;
+                    var auth            = ui.auth.value;
+                    headers.auth        = auth;
               }
               
-              var body      = blob;
+              var body                  = blob;
               
               
-              var {blob,error]    = await send(url,{headers,body});
+              var {blob,error}          = await send(url,{headers,body});
               if(error){
                                                                                 log.red.pin(error);
                     return;
@@ -1069,35 +1069,39 @@
   
         async function send(url,{headers={},body=null}){
         
-              var opts            = {};
-              opts.headers        = headers;
-              opts.method         = 'get';
+              var opts                  = {};
+              opts.headers              = headers;
+              opts.method               = 'get';
               if(body){
-                    opts.method   = 'post';
-                    opts.body     = body;
+                    opts.method         = 'post';
+                    opts.body           = body;
               }
                                                                                 debug('send',url);
               var err;
+              
               try{
               
-                    var res   = await fetch(url,opts);
+                    var res             = await fetch(url,opts);
                     
               }//try
               catch(err2){
               
-                    err   = err2;
+                    err                 = err2;
                     
               }//catch
+              
               if(err){
                                                                                 console.error(err);
-                    var error   = err.message;
+                    var error           = err.message;
                     return {error};
               }
+              
               if(!res.ok){
-                    var error   = await res.text();
+                    var error           = await res.text();
                     return {error};
               }
-              var blob   = await res.blob();
+              
+              var blob                  = await res.blob();
               return {blob};
               
         }//send
@@ -1126,9 +1130,7 @@
         
         
         function build(url,cwd){
-        
-              console.log(cwd);
-              
+                                                                                console.log(cwd);
               var p       = new URL(url);
               var url2    = p.protocol+'//'+p.host+cwd;
               return url2;
