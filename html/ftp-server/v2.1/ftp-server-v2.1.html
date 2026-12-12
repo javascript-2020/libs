@@ -293,13 +293,15 @@
                                                                                 debug('init',obj.version);
                                                                                 
               filenav                   = mod['file-nav'];
+              obj.filenav               = filenav;
               
               //filenav.initmod({ext,$,datatype});
               //await filenav.init();
               
-              filenav.rd.params         = rd.params;
+              //filenav.rd.params         = rd.params;
               filenav.file              = file;
               filenav.dir               = dir;
+              
               
               await mod.auto();
               
