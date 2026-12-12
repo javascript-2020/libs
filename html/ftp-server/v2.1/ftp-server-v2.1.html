@@ -199,11 +199,11 @@
                         </div>
                         
                         <div id=connect-root class=field>
+                              <img id=network>
                               <input value=connect type=button>
                               <input value=disconnect type=button>
                               <input value=status type=button>
-                              <div class=spc></div>
-                              
+                              <div class=status></div>
                         </div>
                         
                   </div ftp>
@@ -283,6 +283,7 @@
         ui.ftp          = {};
         
         
+        //var blank_img         = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>';
         
         
         var rd          = {};
@@ -1091,6 +1092,8 @@
                     opts.body           = body;
               }
                                                                                 debug('send',url);
+              filenav.network.show();
+              
               var err;
               
               try{
@@ -1107,15 +1110,18 @@
               if(err){
                                                                                 console.error(err);
                     var error           = err.message;
+                    filenav.network.hide();
                     return {error};
               }
               
               if(!res.ok){
                     var error           = await res.text();
+                    filenav.network.hide();
                     return {error};
               }
               
               var blob                  = await res.blob();
+              filenav.network.hide();
               return {blob};
               
         }//send
