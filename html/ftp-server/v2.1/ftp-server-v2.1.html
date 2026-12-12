@@ -706,10 +706,12 @@
               url              += base+path;
               var {txt,error}   = await send(url,{headers});
               if(error){
+                    console.log(error);
+                    return;
               }
               
               var {files,dirs}    = JSON.parse(txt);
-              filenav.display(path,dirs,files);
+              //filenav.display(path,dirs,files);
               
         }//read
         
