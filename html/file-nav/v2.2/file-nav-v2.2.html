@@ -209,7 +209,7 @@
   //vars:-
   
   
-        var network_url     = 'https://ext-code.com/images/spinner.gif';
+        var network_url     = 'data:image/webp;base64,UklGRswBAABXRUJQVlA4WAoAAAAQAAAAHQAAHQAAQUxQSC8BAAABkLNt26FHM7Ezns+xbdu2Xdq27eRnGFV67m5pu4ydvE+VPWa+KnVETAD20tegMiZLtTBcPdpR2w8AMEjJaU01mPSew/MVlXugo54o7d4bADg/mHSw8orJ9dcUE3UO6GeljKSkCre0mmknERrbAH8KlQzD87S8YHZ3ARdGPwC0WktZXsaaGofsHf0khaUBXNkqWFYmZwgT/v2P0wRhEwCvpRxFcxKGJOj9i5tBYeMArzmeJhmepynmzcPjiLBkgAuZTMLxMjlHKy6eUKow4gGg0sJSZWFpLpNWAbqnheEbAL8q3CzNLVSqvB8IrWsIwyLOAP0bD7JSWDT+ekIn4ZhIra5rALj7/PYaELru0hKDGXWfwf/RSacRJl4rYu3+2f1quBamVpyI6+5LJHDspQ8AVlA4IHYAAAAwBQCdASoeAB4AP1mevliyLSajt/qoAkArCWwAuyDIAvmaUXoGYmbHR9nqAXxXfIW9AAD+6Msl/qxGO/KdjT636XTjmbUBkH/xRvLonRaYfrt4Br6r5VMiL2g8WyP3ELKBh39KqeevOqsV0pJqw5T93babOgAA';
         
         var filenav         = obj;
         
@@ -301,6 +301,7 @@
               await Promise.all([
                     mod.auto(),
                     libs(),
+                    load(),
               ]);
               
               
@@ -316,6 +317,25 @@
               
               
         }//libs
+        
+        
+        async function load(){
+        
+              var err;
+              try{
+              
+                    var res   = await fetch('https://ext-code.com/images/spinner.gif');
+                    
+              }//try
+              catch(err2){err=err2}
+              if(err)return;
+              if(!res.ok)return;
+              
+              var blob      = await res.blob();
+              var url       = window.URL.createObjectURL(blob);
+              network_url   = url;
+              
+        }//load
         
         
   //:
