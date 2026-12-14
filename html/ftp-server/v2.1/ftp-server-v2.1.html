@@ -222,11 +222,10 @@
                         </div>
                         
                         <div id=connect-root class=field>
-                              <img id=network>
                               <input value=connect type=button>
                               <input value=disconnect type=button>
                               <input value=status type=button>
-                              <div class=status></div>
+                              <div id=status></div>
                         </div>
                         
                   </div ftp>
@@ -304,7 +303,7 @@
         ui.rd           = {};
         ui.proxy        = {};
         ui.ftp          = {};
-        
+        var status;
         
         //var blank_img         = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>';
         
@@ -467,7 +466,7 @@
               $(ui.ftp.root,'[value=connect]').onclick          = btn.ftp.connect;
               $(ui.ftp.root,'[value=disconnect]').onclick       = btn.ftp.disconnect;
               $(ui.ftp.root,'[value=status]').onclick           = btn.ftp.status;
-              
+              status                                            = $(shadow,'#status');
               
               $(node,'[value=update').onclick                   = btn.update;
               $(node,'[value=load]').onclick                    = btn.load;
@@ -626,8 +625,10 @@
               if(json.error){
                                                                                 debug(json.error);
                                                                                 log.red.pin(json.error);
+                    status.textContent    = json.error;
               }else{
                                                                                 log.green(json.ok);
+                    status.textContent    = 'connected';
               }
               
         }//connect
@@ -679,9 +680,11 @@
               if(json.error){
                                                                                 debug(json.error);
                                                                                 log.red.pin(json.error);
+                    status.textContent    = json.error;
               }else{
                                                                                 debug(json.ok);
                                                                                 log.green(json.ok);
+                    status.textContent    = 'disconnected';
               }
               
         }//desconnect
@@ -733,9 +736,11 @@
               if(json.error){
                                                                                 debug(json.error);
                                                                                 log.red.pin(json.error);
+                    status.textContent    = json.error;
               }else{
                                                                                 debug(json.ok);
                                                                                 log.green(json.ok);
+                    status.textContent    = json.ok;
               }
               
         }//status
