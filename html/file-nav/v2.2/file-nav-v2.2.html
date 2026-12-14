@@ -18,7 +18,7 @@
       /*content:url('data:image/svg+xml,%3csvg xmlns=%22http://www.w3.org/2000/svg%22/%3e');*/
     }
   #path
-    {flex:1;padding:3px 5px;background:white;}
+    {flex:1;padding:3px 5px;background:white;font-weight:bold}
     
     
   #view
@@ -110,7 +110,7 @@
             
                   <div id=path-root>
                         <img id=network class=icon2>
-                        <div id=path></div>
+                        <input id=path>
                   </div>
                   
                   <div id=view>
@@ -228,8 +228,8 @@
         
         Object.defineProperty(obj,'path',{
         
-              set(v){ui.path.textContent    = v},
-              get(){return ui.path.textContent.trim()}
+              set(v){ui.path.value    = v},
+              get(){return ui.path.value.trim()}
               
         });
         
@@ -264,7 +264,7 @@
         var ui              = {};
         
         ui.rd               = {};
-        ui.rd.path          = ()=>$(ui.path).textContent.trim();
+        ui.rd.path          = ()=>ui.path.value.trim();
         
         ui.dir              = {};
         ui.dir.root         = null;
@@ -352,7 +352,7 @@
               network.icon                                    = $(shadow,'#network');
               network.hide();
               ui.path                                         = $(shadow,'#path');
-              ui.path.textContent                             = def.path;
+              ui.path.value                                   = def.path;
               
               //newfile.initdom();
               
@@ -812,7 +812,7 @@
               //display.clear();
               
               
-              $(ui.path).textContent    = path;
+              ui.path.value             = path;
               cur.path                  = path;
               
               
@@ -861,7 +861,7 @@
   
         display.clear   = function(){
         
-              ui.path.replaceChildren();
+              ui.path.value   = '';
               
               ui.dir.list.replaceChildren();
               ui.file.list.replaceChildren();
