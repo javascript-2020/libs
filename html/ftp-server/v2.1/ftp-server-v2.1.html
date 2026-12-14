@@ -1009,38 +1009,10 @@
               var {blob,error}    = await send(url,{headers});
               if(error){
                                                                                 log.red.pin(error);
-                    return;
+                    return {error};
               }
               
-              
-              
-              /*
-              var err;
-              try{
-              
-                    var res         = await fetch(url,{headers});
-                    
-              }//try
-              catch(err2){
-              
-                    err   = err2;
-                    
-              }//catch
-              if(err){
-                    alert('ftp-server.loadfile error\n'+err.toString());
-                    return;
-              }
-              
-              if(!res.ok){
-                    var txt         = await res.text();
-                    alert('loadfile : '+url+'\n'+txt);
-                    return false;
-              }
-              
-              var blob    = await res.blob();
-              */
-              
-              return blob;
+              return {blob};
               
         }//loadfile
         
@@ -1059,39 +1031,11 @@
               
               var {blob,error}          = await send(url,{headers,body});
               if(error){
-                                                                                log.red.pin(error);
-                    return;
+                                                                                //log.red.pin(error);
+                    return {error};
               }
-              
-              
-              /*
-              var err;
-              try{
-              
-                    var res       = await fetch(url,{method:'post',headers,body});
-                    
-              }
-              catch(err2){
-              
-                    err   = err2;
-                    
-              }
-              if(err){
-                    alert('ftp-server.savefile error\n'+err.toString());
-                    return;
-              }
-              
-              if(!res.ok){
-                    var txt       = await res.text();
-                    alert('savefile : '+url+'\n'+txt);
-                    return false;
-              }
-              
-              var blob    = await res.blob();
-              */
-              
-              
-              return blob;
+              var ok                    = await blob.text();
+              return {ok};
               
         }//save
         
