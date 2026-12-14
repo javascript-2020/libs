@@ -31,6 +31,17 @@
   #server-root
     {}
     
+  .category-title
+    {display:flex;align-items:center;gap:5px}
+    
+  .proxy-more
+    {width:20px;height:32px;padding:10px 5px;background:whitesmoke;
+      content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAMAAABV0m3JAAAARVBMVEVHcEwAif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif91F75RAAAAF3RSTlMA+M8u2IE6/gQHdzOKZ+XeCkHEHaObH5mPbyUAAABZSURBVAjXXc9HDoAwEANAp/dCKP9/KhCJhKxP1hwsGWIHySWQm1hNtILD8EUDNydqXPSxWNE1fKalUe4tPx0GOGWkJjZ0K8zbOd+VGGA9y5lYV5YsPWfTtBuhsgMt5A+yjwAAAABJRU5ErkJggg==);
+    }
+  .proxy-add
+    {}
+  .proxy-list
+    {}
     
   #url-root
     {}
@@ -103,7 +114,7 @@
                         </label>
                         <div class=spc></div>
                         <div>
-                              <input value='quit' type=button>
+                              <input value=quit type=button>
                               <input value=download type=button>
                         </div>
                   </div>
@@ -113,6 +124,18 @@
                   <div id=proxy class=category>
                   
                         <div class=category-title>
+                              <!--
+                              <img id=proxy-more>
+                              <img id=proxy-add>
+                              <div class=proxy-menu>
+                                    <div class=proxy-list>
+                                          <div class=proxy-item>
+                                                <img class=rem>
+                                                <div class=name></div>
+                                          </div>
+                                    </div>
+                              </div>
+                              -->
                               proxy
                         </div>
                         
@@ -353,27 +376,38 @@
               
               ui.proxy.root                                     = $(node,'#proxy');
               
-              $(node,'.copy').onclick                           = async e=>{
+              var root                                          = $(shadow,'#url-root');
+              
+              
+              /*
+              $(root,'.copy').onclick                           = async e=>{
               
                                                                         var txt   = ui.url.value;
                                                                         await navigator.clipboard.writeText(txt);
                                                                         
                                                                   }//copy
                                                                   
-              $(node,'.paste').onclick                          = async e=>{
+              $(root,'.paste').onclick                          = async e=>{
               
                                                                         var txt         = await navigator.clipboard.readText();
                                                                         ui.url.value    = txt;
                                                                         
                                                                   }//paste
-                                                                  
-              ui.url                                            = $(node,'#url');
+              */
+              
+              
+              
+              ui.url                                            = $(root,'#url');
               if(url){
                     ui.url.value                                = url;
               }
+              $(root,'.open').onclick                           = btn.open;
               
-              ui['auth-chk']                                    = $(node,'#auth-chk');
-              ui.auth                                           = $(node,'#auth');
+              
+              var root                                          = $(shadow,'#auth-root');
+              
+              ui['auth-chk']                                    = $(root,'#auth-chk');
+              ui.auth                                           = $(root,'#auth');
               if(auth){
                     ui.auth.value                               = auth;
               }
@@ -382,12 +416,53 @@
               
               ui.ftp.root                                       = $(node,'#ftp');
               
+              var root                                          = $(ui.ftp.root,'#host-root');
               ui.ftp.host                                       = $(ui.ftp.root,'#host');
+              
+              var root                                          = $(ui.ftp.root,'#port-root');
               ui.ftp.port                                       = $(ui.ftp.root,'#port');
+              
+              var root                                          = $(ui.ftp.root,'#user-root');
               ui.ftp.user                                       = $(ui.ftp.root,'#user');
+              
+              var root                                          = $(ui.ftp.root,'#password-root');
               ui.ftp.password                                   = $(ui.ftp.root,'#password');
+              
+              var root                                          = $(ui.ftp.root,'#base-root');
               ui.ftp.base                                       = $(ui.ftp.root,'#base')
+              
+              var root                                          = $(ui.ftp.root,'#secure-root');
               ui.ftp.secure                                     = $(ui.ftp.root,'#secure');
+              
+              
+              
+              $.all(root,'.copy').forEach(icon=>{
+              
+                    var root    = icon.parentNode;
+                    var input   = $(root,'input');
+                    icon.onclick                                = async e=>{
+                    
+                                                                        var txt   = input.value;
+                                                                        await navigator.clipboard.writeText(txt);
+                                                                        
+                                                                  }//copy
+                                                                  
+              }//copy
+              
+              $.all(root,'.paste').forEach(icon=>{
+              
+                    var root    = icon.parentNode;
+                    var input   = $(root,'input');
+                    icon.onclick                                = async e=>{
+                    
+                                                                        var txt         = await navigator.clipboard.readText();
+                                                                        input.value     = txt;
+                                                                        
+                                                                  }//paste
+                                                                  
+              }//paste
+              
+              
               
               $(ui.ftp.root,'[value=connect]').onclick          = btn.ftp.connect;
               $(ui.ftp.root,'[value=disconnect]').onclick       = btn.ftp.disconnect;
