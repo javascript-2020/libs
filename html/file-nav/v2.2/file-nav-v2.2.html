@@ -190,16 +190,17 @@
   
         var df=true,did='file-nav';
         
-        var ext,$,datatype
+        var ext,$,datatype,debug
         ;
         
-        obj.initmod   = function(...list){
+        obj.initmod   = function(...args){
         
-              list.forEach(params=>{
+              args.forEach(params=>{
               
                     ext         = mod.rd(params,'ext',ext);
                     $           = mod.rd(params,'$',$);
                     datatype    = mod.rd(params,'datatype',datatype);
+                    debug       = mod.rd(params,'debug',debug);
                     
               });
               
@@ -293,6 +294,7 @@
         obj.init    = async function(){
         
               mod.initmod(obj);
+                                                                                debug=eval(debug.mod);
                                                                                 debug('init',obj.version);
                                                                                 
               newfile   = mod['new-file'];
@@ -1059,6 +1061,7 @@
   //:
   
   
+/*
         function debug(...args){
         
               if(!df && !obj.df)return;
@@ -1068,10 +1071,11 @@
               console.groupEnd();
               
         }//debug
-        
-        
-        
-        
+*/
+
+
+
+
   return obj;
   
 //file_nav
