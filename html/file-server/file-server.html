@@ -124,9 +124,9 @@
         var ext,$,datatype,menu,source,filemod,debug
         ;
         
-        obj.initmod   = function(...list){
+        obj.initmod   = function(...args){
         
-              list.forEach(params=>{
+              args.forEach(params=>{
               
                     ext           = mod.rd(params,'ext',ext);
                     $             = mod.rd(params,'$',$);
@@ -153,7 +153,7 @@
         var filetype    = 'file-server';
         
         var url         = 'https://localhost:3000';
-        var auth        = 'matt-123';
+        var auth        = 'auth-123';
         
         
         var root;
