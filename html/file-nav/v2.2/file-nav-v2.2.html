@@ -279,6 +279,9 @@
         
         callback.df         = false;
         
+        
+        
+        var kd              = {};
         var btn             = {};
         btn.file            = {};
         btn.dir             = {};
@@ -355,6 +358,7 @@
               network.hide();
               ui.path                                         = $(shadow,'#path');
               ui.path.value                                   = def.path;
+              ui.path.onkeydown                               = kd.path;
               
               //newfile.initdom();
               
@@ -393,6 +397,18 @@
   //:
   
   
+        kd.path   = function(e){
+        
+              if(e.key=='Enter'){
+                    btn.update();
+              }
+              if(e.key=='Escape'){
+                    ui.path.value   = '';
+              }
+              
+        }//path
+        
+        
         btn.update    = async function(){
         
               var path    = ui.rd.path();
