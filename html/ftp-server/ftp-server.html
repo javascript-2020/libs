@@ -1,6 +1,6 @@
 
 
-<ftp-server v2.0>
+<ftp-server>
 
       <template shadowrootmode=open>
       
@@ -11,7 +11,7 @@
     
     
   .hr
-    {border-top:1px solid lightgray;margin:10px 20px}
+    {border-top:1px solid lightgray;margin:3px 20px}
     
   .menu
     {position:absolute;outline:none;display:flex;flex-direction:column}
@@ -31,6 +31,17 @@
   #server-root
     {}
     
+  .category-title
+    {display:flex;align-items:center;gap:5px}
+    
+  .proxy-more
+    {width:20px;height:32px;padding:10px 5px;background:whitesmoke;
+      content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAMAAABV0m3JAAAARVBMVEVHcEwAif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif8Aif91F75RAAAAF3RSTlMA+M8u2IE6/gQHdzOKZ+XeCkHEHaObH5mPbyUAAABZSURBVAjXXc9HDoAwEANAp/dCKP9/KhCJhKxP1hwsGWIHySWQm1hNtILD8EUDNydqXPSxWNE1fKalUe4tPx0GOGWkJjZ0K8zbOd+VGGA9y5lYV5YsPWfTtBuhsgMt5A+yjwAAAABJRU5ErkJggg==);
+    }
+  .proxy-add
+    {}
+  .proxy-list
+    {}
     
   #url-root
     {}
@@ -47,15 +58,6 @@
     
     
     
-  .copy
-    {padding:2px;width:24px;height:24px;border:1px solid gray;cursor:pointer;border-radius:3px;
-      content:url(data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAABSlBMVEVHcEwnz/4C8P4g1P4L6P43wf5Mr/4a2v4Y3P4/uv5PrP4+vf5Auv4ozv5KsP4vyv45wP5Jsf5Auf49vP5Mrv4zxf44wf5Lr/46wP4h1P5Lr/46vv5Jsv4R5P5Hs/5Etv44wf5Hs/41w/4uyv47vv49vP5Ftf5GtP4c2f4rzP4tyv4m0f5Etv5Nrv4xxv4xxv4xx/4W3/5KsP5Mr/4/u/4uyv5Isv4K6f4l0f4qzv4W3/4V3/5Nrv5Mrv5Mrv5Mr/4W3v4e2P5BuP5Hsv4N5v4K6f4O5v42w/5Dt/4E7/4uyf4C8P4nz/4M5/4K6v4oz/4P5f4k0v4b2v5Gs/4E7v4I6/5Nrf4e1/4H7P4E7v5Auv5Dtv4sy/5Isv5GtP4wx/49vP4zxf47vv44wP42w/5LsP5Jsf4i1P4n0P4N5v4k0v4a2v4S4v4X3v6OfcqkAAAAVnRSTlMACo7CjQWN/VczjgIJMfIXJzHtjj5iVekR71Hvtz7CjelXjre2wiJj2PCFIWbR7+fEnXaodz3544/USfOC22Tm7CXOnqfUZ+/3VTV9bsTzqGDahpb2tyRB6bIAAAIDSURBVDjLrZVpV9pAFIYntdFiQkZsLCQECtJSlqAsFRBU3Kuta1sncYGuJEDt///aISkkkyHo6enzLTlP5s5758wNAC526pd3d1++/fzx/evNze1tp210wxURUMTWBz2v2EWtLc7jBTPmoJfNrqy8i0ajixgB00VISJIeW9JMKbcWDAYDNiFMQN1EqAAJcUfSBif0fsQWQjLxpjGnXUJa5CoIbTiP8KJ0OqfNMLQIZhGad/Ke3t///vWwGKv1+yPxfW55+TnmJWZW5ggxcqX3m6WSVTpSdPcxHCLExmf97AI8e1j8cK1f8X9Fq/Sotrf0k2v9KRiJ08L8mwhf2CQx8oK/yJyPw3Q67ULaV4Tr7tRCwFfkllLF4ushccwGPyUMzwzhMQz/X1Kz+QVMmh2LcjgsTxDZ3OpqIpFYfDu+KGwoxE5JvTtpF9NX9BEB792jn0gD4eNEsVAQHyXOO7fQFmNNLZOnPV5BqEyI+Yxm1qkluS0BCWRp8FEze6mTJQtVVd8MUfcEhBSGFOGMOWmaoc0AmRoXP5cmiHEReEXANOopzCsLRYlXjWolGXE2jK/r/ujEWAdOFIxWGrjO8ljXazG6MeynthEn2gAP9P7B4XCE2thzdG2v2jbK5LfHZ3hINbclSco6o/kIh1Einq4e1qxp5m2PkqZ/CPvbXvFot+xe7w/EpaiUrJ24NAAAAABJRU5ErkJggg==);
-    }
-  .paste
-    {padding:2px;width:24px;height:24px;border:1px solid gray;cursor:pointer;border-radius:3px;
-      content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAVlJREFUSEvtlj1ug0AQhcdIW6RLeiQy6XKElLRIlOlp6LmBlRsgtzTUOQAtcZMzpMpInAGlQSjRWl7LxrM/dlhZUbwtu/PNvH07zAIutBYX4oIzGBG/95MkIuezXHFOh6MoegqC4F0GEELAMAybWL+BG8GI+AwArypjRFTAgyLOSeAIHIbhjRDii5NHgcdxhK7rWHu4JnEEnt6ljK6AUxIRcfAPInq0mVYL/lwSrNa3UL7d2WKA3CvXw8vuKqzeMYKtxMmGK9ik2FVq+XQ2rVE5VSeXMpLNgLp3fZbUrlCVFAc/GaygbdvaioU4jrU9/W+CVUVc6U3TQJIkfio2geVV/C+pi6KAsiz9SN33PaRpyrrbu9R1XbPgLMv83bHJXHmeQ1VVp0tt6w6zN5DtqHMwynJJeAGbqkVEOefc2xTZ/+7Uq10CcgOh7pzz38kFPMce6zQ4B4SL8QNf7+YfCGbtNAAAAABJRU5ErkJggg==);
-    }
-    
     
   #btns
     {display:flex;gap:5px;margin-top:10px}
@@ -67,6 +69,26 @@
     
   file-nav
     {width:100%;height:100%}
+    
+    
+  .open
+    {padding:6px;
+      content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAfCAMAAADHso01AAAAUVBMVEVHcEwCAvgAAP0BAvkAAPwEBe8CAvEEBO8BAfsBAfsNC9gCAvkDA/UAAPwCAvQBAfwDBPEFBfMJCeQCAvEGBucDA/QCAvUBAvgBAvgBAfkAAP52crO/AAAAGnRSTlMAivyV7hUtJNPaBp5Y+YPmRGEOUBx6krSsxqlGResAAAD6SURBVCjPpdNRjoUgDAVQRAQpFhFQn93/QgfHh6ijicncH0wOwYotY68CwVpbnTPKnTtBf7PEzBO1U32OERgy11Rd39e0fMjPJnN0W+Itw4enIPIZvhyVUnLObNtWa07U+l+GUfcpmA+HpolTYSdIpGApDUbkOnPA3kkpPzsnpXoorJtj5WCRjO8eeNXaswdOyifPmMNl+7DuyGtVqzIf5HYtHT9w7HkFh0vtzgzDAOyZr7/kH+xPbOQlTheuCMU1JFxmNfclmPamRY+QmXlVUtMs07I2YuZjLH32Dr5l85IDCnNp8GkpHJeb8cC9g5kaz5OVZs0GeDeZP9SHF/p6kkOdAAAAAElFTkSuQmCC);
+    }
+    
+  .icon
+    {box-sizing:border-box;border-radius:3px;cursor:pointer;border:1px solid gray}
+  .icon:hover
+    {background:lightyellow}
+    
+  .copy
+    {padding:2px;
+      content:url(data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAABSlBMVEVHcEwnz/4C8P4g1P4L6P43wf5Mr/4a2v4Y3P4/uv5PrP4+vf5Auv4ozv5KsP4vyv45wP5Jsf5Auf49vP5Mrv4zxf44wf5Lr/46wP4h1P5Lr/46vv5Jsv4R5P5Hs/5Etv44wf5Hs/41w/4uyv47vv49vP5Ftf5GtP4c2f4rzP4tyv4m0f5Etv5Nrv4xxv4xxv4xx/4W3/5KsP5Mr/4/u/4uyv5Isv4K6f4l0f4qzv4W3/4V3/5Nrv5Mrv5Mrv5Mr/4W3v4e2P5BuP5Hsv4N5v4K6f4O5v42w/5Dt/4E7/4uyf4C8P4nz/4M5/4K6v4oz/4P5f4k0v4b2v5Gs/4E7v4I6/5Nrf4e1/4H7P4E7v5Auv5Dtv4sy/5Isv5GtP4wx/49vP4zxf47vv44wP42w/5LsP5Jsf4i1P4n0P4N5v4k0v4a2v4S4v4X3v6OfcqkAAAAVnRSTlMACo7CjQWN/VczjgIJMfIXJzHtjj5iVekR71Hvtz7CjelXjre2wiJj2PCFIWbR7+fEnXaodz3544/USfOC22Tm7CXOnqfUZ+/3VTV9bsTzqGDahpb2tyRB6bIAAAIDSURBVDjLrZVpV9pAFIYntdFiQkZsLCQECtJSlqAsFRBU3Kuta1sncYGuJEDt///aISkkkyHo6enzLTlP5s5758wNAC526pd3d1++/fzx/evNze1tp210wxURUMTWBz2v2EWtLc7jBTPmoJfNrqy8i0ajixgB00VISJIeW9JMKbcWDAYDNiFMQN1EqAAJcUfSBif0fsQWQjLxpjGnXUJa5CoIbTiP8KJ0OqfNMLQIZhGad/Ke3t///vWwGKv1+yPxfW55+TnmJWZW5ggxcqX3m6WSVTpSdPcxHCLExmf97AI8e1j8cK1f8X9Fq/Sotrf0k2v9KRiJ08L8mwhf2CQx8oK/yJyPw3Q67ULaV4Tr7tRCwFfkllLF4ushccwGPyUMzwzhMQz/X1Kz+QVMmh2LcjgsTxDZ3OpqIpFYfDu+KGwoxE5JvTtpF9NX9BEB792jn0gD4eNEsVAQHyXOO7fQFmNNLZOnPV5BqEyI+Yxm1qkluS0BCWRp8FEze6mTJQtVVd8MUfcEhBSGFOGMOWmaoc0AmRoXP5cmiHEReEXANOopzCsLRYlXjWolGXE2jK/r/ujEWAdOFIxWGrjO8ljXazG6MeynthEn2gAP9P7B4XCE2thzdG2v2jbK5LfHZ3hINbclSco6o/kIh1Einq4e1qxp5m2PkqZ/CPvbXvFot+xe7w/EpaiUrJ24NAAAAABJRU5ErkJggg==);
+    }
+  .paste
+    {padding:2px;
+      content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAVlJREFUSEvtlj1ug0AQhcdIW6RLeiQy6XKElLRIlOlp6LmBlRsgtzTUOQAtcZMzpMpInAGlQSjRWl7LxrM/dlhZUbwtu/PNvH07zAIutBYX4oIzGBG/95MkIuezXHFOh6MoegqC4F0GEELAMAybWL+BG8GI+AwArypjRFTAgyLOSeAIHIbhjRDii5NHgcdxhK7rWHu4JnEEnt6ljK6AUxIRcfAPInq0mVYL/lwSrNa3UL7d2WKA3CvXw8vuKqzeMYKtxMmGK9ik2FVq+XQ2rVE5VSeXMpLNgLp3fZbUrlCVFAc/GaygbdvaioU4jrU9/W+CVUVc6U3TQJIkfio2geVV/C+pi6KAsiz9SN33PaRpyrrbu9R1XbPgLMv83bHJXHmeQ1VVp0tt6w6zN5DtqHMwynJJeAGbqkVEOefc2xTZ/+7Uq10CcgOh7pzz38kFPMce6zQ4B4SL8QNf7+YfCGbtNAAAAABJRU5ErkJggg==);
+    }
     
   .spc
     {flex:1}
@@ -92,7 +114,7 @@
                         </label>
                         <div class=spc></div>
                         <div>
-                              <input value='quit' type=button>
+                              <input value=quit type=button>
                               <input value=download type=button>
                         </div>
                   </div>
@@ -102,6 +124,18 @@
                   <div id=proxy class=category>
                   
                         <div class=category-title>
+                              <!--
+                              <img id=proxy-more>
+                              <img id=proxy-add>
+                              <div class=proxy-menu>
+                                    <div class=proxy-list>
+                                          <div class=proxy-item>
+                                                <img class=rem>
+                                                <div class=name></div>
+                                          </div>
+                                    </div>
+                              </div>
+                              -->
                               proxy
                         </div>
                         
@@ -109,9 +143,10 @@
                               <label>
                                     url
                               </label>
-                              <img class=copy>
-                              <img class=paste>
-                              <input id=url value='https://localhost:3000' class=value spellcheck=false autocomplete=off>
+                              <img class='copy icon'>
+                              <img class='paste icon'>
+                              <input id=url value='https://127.0.0.1:3003' class=value spellcheck=false autocomplete=off>
+                              <img class='open icon'>
                         </div>
                         
                         <div id=auth-root class=field>
@@ -119,7 +154,7 @@
                                     auth
                               </label>
                               <input id=auth-chk type=checkbox checked>
-                              <input id=auth value='matt-123' class=value spellcheck=false autocomplete=off >
+                              <input id=auth value='auth-123' class=value spellcheck=false autocomplete=off >
                         </div>
                         
                   </div>
@@ -136,8 +171,8 @@
                               <label>
                                     host
                               </label>
-                              <img class=copy>
-                              <img class=paste>
+                              <img class='copy icon'>
+                              <img class='paste icon'>
                               <input id=host value='192.168.8.212' class=value spellcheck=false autocomplete=off>
                         </div>
                         
@@ -145,8 +180,8 @@
                               <label>
                                     port
                               </label>
-                              <img class=copy>
-                              <img class=paste>
+                              <img class='copy icon'>
+                              <img class='paste icon'>
                               <input id=port value=2222 class=value spellcheck=false autocomplete=off>
                         </div>
                         
@@ -154,8 +189,8 @@
                               <label>
                                     user
                               </label>
-                              <img class=copy>
-                              <img class=paste>
+                              <img class='copy icon'>
+                              <img class='paste icon'>
                               <input id=user value='hello@example.com' class=value spellcheck=false autocomplete=off>
                         </div>
                         
@@ -163,9 +198,18 @@
                               <label>
                                     password
                               </label>
-                              <img class=copy>
-                              <img class=paste>
+                              <img class='copy icon'>
+                              <img class='paste icon'>
                               <input id=password value='hello@example.com' class=value spellcheck=false autocomplete=off>
+                        </div>
+                        
+                        <div id=base-root class=field>
+                              <label>
+                                    base
+                              </label>
+                              <img class='copy icon'>
+                              <img class='paste icon'>
+                              <input id=base value='/Internal shared storage/' class=value spellcheck=false autocomplete=off>
                         </div>
                         
                         <div id=secure-root class=field>
@@ -181,13 +225,14 @@
                               <input value=connect type=button>
                               <input value=disconnect type=button>
                               <input value=status type=button>
+                              <div id=status></div>
                         </div>
                         
                   </div ftp>
                   
                   <div class=hr></div>
                   
-                  <file-nav component v2.0></file-nav>
+                  <file-nav component></file-nav>
                   
                   <div id=btns>
                         <img id=parent-dir>
@@ -207,21 +252,20 @@
       <script>
       
       
-(function ftp_server({mod,dom,host}){
+(function ftp_server({mod,host}){
 
   var obj   = {
-        version   : 'v2.0'
+        version   : 'v2.1'
   };
   
-        var df=false,did='ftp-server'
+        var df=true,did='ftp-server';
+        
+        var ext,$,datatype,menu,source,log,debug,filemod
         ;
         
-        var ext,$,datatype,menu,source,log
-        ;
+        obj.initmod   = function(...args){
         
-        obj.initmod   = function(...params){
-        
-              params.forEach(params=>{
+              args.forEach(params=>{
               
                     ext           = mod.rd(params,'ext',ext);
                     $             = mod.rd(params,'$',$);
@@ -229,6 +273,8 @@
                     menu          = mod.rd(params,'menu',menu);
                     source        = mod.rd(params,'source',source);
                     log           = mod.rd(params,'log',log);
+                    debug         = mod.rd(params,'debug',debug);
+                    filemod       = mod.rd(params,'filemod',filemod);
                     
               });
               
@@ -245,8 +291,8 @@
         
         var typename    = 'ftp-server';
         
-        var url         = 'https://localhost:3001';
-        var auth        = 'matt-123';
+        var url         = 'https://localhost:3003';
+        var auth        = 'auth-123';
         
         var root;
         var shadow;
@@ -257,12 +303,20 @@
         ui.rd           = {};
         ui.proxy        = {};
         ui.ftp          = {};
+        var status;
+        
+        //var blank_img         = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>';
+        
         
         var rd          = {};
         var btn         = {};
         btn.ftp         = {};
         var file        = {};
         var dir         = {};
+        var set         = {};
+        obj.set         = set;
+        set.ftp         = {};
+        
         
         
         
@@ -273,16 +327,19 @@
         obj.init    = async function(){
         
               mod.initmod(obj);
-                                                                                debug(obj.version);
+                                                                                debug=eval(debug.mod);
+                                                                                debug('init',obj.version);
                                                                                 
               filenav                   = mod['file-nav'];
+              obj.filenav               = filenav;
               
               //filenav.initmod({ext,$,datatype});
               //await filenav.init();
               
-              filenav.rd.params         = rd.params;
-              filenav.file.click        = file.click;
-              filenav.file.dblclick     = file.dblclick;
+              //filenav.rd.params         = rd.params;
+              filenav.file              = file;
+              filenav.dir               = dir;
+              
               
               await mod.auto();
               
@@ -294,7 +351,7 @@
   
   
         obj.initdom   = function(){
-        
+                                                                                debug('initdom');
               //root                                              = $.$(rootnode,'ftp-server');
               shadow                                            = host.shadowRoot;
               
@@ -318,27 +375,38 @@
               
               ui.proxy.root                                     = $(node,'#proxy');
               
-              $(node,'.copy').onclick                           = async e=>{
+              var root                                          = $(shadow,'#url-root');
+              
+              
+              /*
+              $(root,'.copy').onclick                           = async e=>{
               
                                                                         var txt   = ui.url.value;
                                                                         await navigator.clipboard.writeText(txt);
                                                                         
                                                                   }//copy
                                                                   
-              $(node,'.paste').onclick                          = async e=>{
+              $(root,'.paste').onclick                          = async e=>{
               
                                                                         var txt         = await navigator.clipboard.readText();
                                                                         ui.url.value    = txt;
                                                                         
                                                                   }//paste
-                                                                  
-              ui.url                                            = $(node,'#url');
+              */
+              
+              
+              
+              ui.url                                            = $(root,'#url');
               if(url){
                     ui.url.value                                = url;
               }
+              $(root,'.open').onclick                           = btn.open;
               
-              ui['auth-chk']                                    = $(node,'#auth-chk');
-              ui.auth                                           = $(node,'#auth');
+              
+              var root                                          = $(shadow,'#auth-root');
+              
+              ui['auth-chk']                                    = $(root,'#auth-chk');
+              ui.auth                                           = $(root,'#auth');
               if(auth){
                     ui.auth.value                               = auth;
               }
@@ -347,16 +415,58 @@
               
               ui.ftp.root                                       = $(node,'#ftp');
               
+              var root                                          = $(ui.ftp.root,'#host-root');
               ui.ftp.host                                       = $(ui.ftp.root,'#host');
+              
+              var root                                          = $(ui.ftp.root,'#port-root');
               ui.ftp.port                                       = $(ui.ftp.root,'#port');
+              
+              var root                                          = $(ui.ftp.root,'#user-root');
               ui.ftp.user                                       = $(ui.ftp.root,'#user');
+              
+              var root                                          = $(ui.ftp.root,'#password-root');
               ui.ftp.password                                   = $(ui.ftp.root,'#password');
+              
+              var root                                          = $(ui.ftp.root,'#base-root');
+              ui.ftp.base                                       = $(ui.ftp.root,'#base')
+              
+              var root                                          = $(ui.ftp.root,'#secure-root');
               ui.ftp.secure                                     = $(ui.ftp.root,'#secure');
+              
+              
+              
+              $.all(node,'.copy').forEach(icon=>{
+              
+                    var root    = icon.parentNode;
+                    var input   = $(root,'input');
+                    icon.onclick                                = async e=>{
+                    
+                                                                        var txt   = input.value;
+                                                                        await navigator.clipboard.writeText(txt);
+                                                                        
+                                                                  }//copy
+                                                                  
+              })//copy
+              
+              $.all(node,'.paste').forEach(icon=>{
+              
+                    var root    = icon.parentNode;
+                    var input   = $(root,'input');
+                    icon.onclick                                = async e=>{
+                    
+                                                                        var txt         = await navigator.clipboard.readText();
+                                                                        input.value     = txt;
+                                                                        
+                                                                  }//paste
+                                                                  
+              })//paste
+              
+              
               
               $(ui.ftp.root,'[value=connect]').onclick          = btn.ftp.connect;
               $(ui.ftp.root,'[value=disconnect]').onclick       = btn.ftp.disconnect;
               $(ui.ftp.root,'[value=status]').onclick           = btn.ftp.status;
-              
+              status                                            = $(shadow,'#status');
               
               $(node,'[value=update').onclick                   = btn.update;
               $(node,'[value=load]').onclick                    = btn.load;
@@ -385,15 +495,26 @@
   //:
   
   
+        btn.open    = function(){
+        
+              var url   = ui.url.value;
+              window.open(url);
+              
+        }//open
+        
+        
         btn.quit    = async function(){
                                                                                 debug('btn.quit');
               var url   = ui.url.value;
               
-              var res   = await fetch(url+'quit');
-              var txt   = await res.text();
-              
-              log(txt);
-              
+              var {blob,error}    = await send(url+'quit');
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              var txt   = await blob.text();
+                                                                                log.ok(txt);
+                                                                                
         }//quit
         
         
@@ -401,8 +522,8 @@
                                                                                 debug('btn.download');
               var zip   = {
                     'ftp-proxy-server'   :{directory:{
-                          'package.json'          : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy-server/package.json'}}},
-                          'ftp-proxy-server.js'   : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy-server/ftp-proxy-server.js'}}},
+                          'package.json'          : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy/package.json'}}},
+                          'ftp-proxy-server.js'   : {file:{github:{repo:'code',path:'/nodejs/server/ftp-proxy/ftp-proxy.js'}}},
                     }}
               };
               
@@ -414,7 +535,8 @@
         btn.load    = function(){
                                                                                 debug('btn.load');
               if(filenav.cur.type!=='file'){
-                    alert('no file selected');
+                                                                                debug('no file');
+                                                                                log.orange('no file selected');
                     return;
               }
               
@@ -430,10 +552,10 @@
         btn.save    = async function(){
                                                                                 debug('btn.save');
               if(filenav.cur.type!=='file'){
-                    alert('no file selected');
+                                                                                debug('no file');
+                                                                                log.orange('no file selected');
                     return;
               }
-              
               
               var url         = ui.url.value;
               var path        = filenav.cur.path;
@@ -446,11 +568,8 @@
         
         btn.update   = function(){
                                                                                 debug('btn.update');
-              var url       = ui.url.value;
-              var auth      = ui.auth.value;
               var path      = filenav.path;
-                                                                                debug(url,auth,path);
-              filenav.server.readdir(url,auth,path);
+              dir.read(path);
               
         }//update
         
@@ -461,43 +580,40 @@
         
         btn.ftp.connect   = async function(){
                                                                                 debug('ftp.connect');
-              var host        = ui.ftp.host.value;
-              var port        = ui.ftp.port.value;
-              var user        = ui.ftp.user.value;
-              var password    = ui.ftp.password.value;
-              var secure      = ui.ftp.secure.checked;
+              var host              = ui.ftp.host.value;
+              var port              = ui.ftp.port.value;
+              var user              = ui.ftp.user.value;
+              var password          = ui.ftp.password.value;
+              var secure            = ui.ftp.secure.checked;
                                                                                 debug(host,port,user,password,secure);
-              var json        = {host,port,user,password,secure};
-              var body        = JSON.stringify(json);
+              var json              = {host,port,user,password,secure};
+              var body              = JSON.stringify(json);
               
-              var url         = ui.url.value;
-              var auth        = ui.auth.value;
+              var url               = ui.url.value;
+              var auth              = ui.auth.value;
               
-              var headers     = {auth,mode:'connect'};
-              var err;
-              try{
+              var headers           = {auth,mode:'connect'};
               
-                    var res         = await fetch(url,{headers,method:'post',body});
-                    
-              }//try
-              catch(err2){
-              
-                    err   = err2;
-                    
-              }//catch
-              if(err){
-                    var error   = err.toString();
-                                                                                debug(error);
-                    log.red(error);
+              var {blob,error}      = await send(url,{headers,body});
+              if(error){
+                                                                                log.red.pin(error);
                     return;
               }
               
-              var json    = await res.json();
+              var txt               = await blob.text();
+              var {json,error}      = json_parse(txt);
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              
               if(json.error){
                                                                                 debug(json.error);
-                    log.red(json.error);
+                                                                                log.red.pin(json.error);
+                    status.textContent    = json.error;
               }else{
-                    log.green(json.ok);
+                                                                                log.green(json.ok);
+                    status.textContent    = 'connected';
               }
               
         }//connect
@@ -510,31 +626,26 @@
               
               var headers     = {auth,mode:'disconnect'};
               
-              var err;
-              try{
-              
-                    var res         = await fetch(url,{headers});
-                    
-              }//try
-              catch(err2){
-              
-                    err   = err2;
-                    
-              }//catch
-              if(err){
-                    var error   = err.toString();
-                                                                                debug(error);
-                    log.red(error);
+              var {blob,error}    = await send(url,{headers});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              var txt             = await blob.text();
+              var {json,error}    = json_parse(txt);
+              if(error){
+                                                                                log.red.pin(error);
                     return;
               }
               
-              var json    = await res.json();
               if(json.error){
                                                                                 debug(json.error);
-                    log.red(json.error);
+                                                                                log.red.pin(json.error);
+                    status.textContent    = json.error;
               }else{
                                                                                 debug(json.ok);
-                    log.green(json.ok);
+                                                                                log.green(json.ok);
+                    status.textContent    = 'disconnected';
               }
               
         }//desconnect
@@ -542,39 +653,94 @@
         
         btn.ftp.status    = async function(){
                                                                                 debug('ftp.status');
-              var url         = ui.url.value;
-              var auth        = ui.auth.value;
+              var url               = ui.url.value;
+              var auth              = ui.auth.value;
               
-              var headers     = {auth,mode:'status'};
+              var headers           = {auth,mode:'status'};
               
-              var err;
-              try{
-              
-                    var res         = await fetch(url,{headers});
-                    
-              }//try
-              catch(err2){
-              
-                    err   - err2;
-                    
-              }//catch
-              if(err){
-                    var error   = err.toString();
-                                                                                debug(error);
-                    log.red(error);
+              var {blob,error}      = await send(url,{headers});
+              if(error){
+                                                                                log.red.pin(error);
+                    return;
+              }
+              var txt               = await blob.text();
+              var {json,error}      = json_parse(txt);
+              if(error){
+                                                                                log.red.pin(error);
                     return;
               }
               
-              var json    = await res.json();
               if(json.error){
                                                                                 debug(json.error);
-                    log.red(json.error);
+                                                                                log.red.pin(json.error);
+                    status.textContent    = json.error;
               }else{
                                                                                 debug(json.ok);
-                    log.green(json.ok);
+                                                                                log.green(json.ok);
+                    status.textContent    = json.ok;
               }
               
         }//status
+        
+        
+  //:
+  
+  
+        set.url   = function(v){
+        
+              ui.url.value    = v;
+              
+        }//url
+        
+        
+        set.auth    = function(v){
+        
+              ui.auth.value   = v;
+              
+        }//auth
+        
+        
+        set.ftp.host    = function(v){
+        
+              ui.ftp.host.value   = v;
+              
+        }//ftp.host
+        
+        
+        set.ftp.port    = function(v){
+        
+              ui.ftp.port.value   = v;
+              
+        }//ftp.port
+        
+        
+        set.ftp.user    = function(v){
+        
+              ui.ftp.user.value   = v;
+              
+        }//user
+        
+        
+        set.ftp.pass    = function(v){return set.ftp.password(v)}
+        
+        set.ftp.password    = function(v){
+        
+              ui.ftp.password.value   = v;
+              
+        }//ftp.password
+        
+        
+        set.ftp.base    = function(v){
+        
+              ui.ftp.base.value   = v;
+              
+        }//base
+        
+        set.ftp.secure    = function(v){
+        
+              ui.ftp.secure.checked   = !!v;
+              
+        }//ftp.secure
         
         
   //:
@@ -585,6 +751,9 @@
         }//menu_callback
         
         
+  //:
+  
+  
         file.click    = function(path,filename){
                                                                                 debug('file.click',path,filename);
         }//click
@@ -601,41 +770,64 @@
   //:
   
   
+        dir.dblclick    = function(path,filename){
+                                                                                debug('dir.dblclick');
+                                                                                console.log(arguments);
+              path   += filename;
+              dir.read(path);
+              return false;
+              
+        }//dblclick
+        
+        
+        dir.read    = async function(path){
+                                                                                debug('dir.read');
+                                                                                console.log(arguments);
+              var url         = ui.url.value;
+              
+              var base        = ui.ftp.base.value;
+              if(base.endsWith('/'))base    = base.slice(0,-1);
+              
+              var headers     = {mode:'dir.read'};
+              if(ui['auth-chk'].checked){
+                    var auth        = ui.auth.value;
+                    headers.auth    = auth;
+              }
+              
+              url               = url+base+path;
+              var {blob,error}   = await send(url,{headers});
+              if(error){
+                                                                                console.log(error);
+                    log.red.pin(error);
+                    return;
+              }
+              
+              var txt             = await blob.text();
+              var {json,error}    = json_parse(txt);
+              if(error){
+                    log.red.pin(error);
+                    return;
+              }
+              var {files,dirs}    = json;
+              
+              filenav.display(path,dirs,files);
+              
+        }//read
+        
+        
+  //:
+  
+  
         load.ui   = async function(url,path,filename){
                                                                                 debug('load.ui',url,path,filename);
-              var title       = `${url}\n${path}\n${filename}`;
+              var base        = ui.ftp.base.value;
+              if(!base.endsWith('/')){
+                    base     += '/';
+              }
+              path            = base+path;
               
-/*
-              var file            = filemod.new({
               
-                    filetype    : filetype,
-                    abs         : path,
-                    path        : path,
-                    name        : filename,
-                    
-                    kind        : 'file',
-                    size        : null,
-                    ctime       : null,
-                    mtime       : null,
-                    atime       : null,
-                    
-                    title       : title,
-                    icon        : icon.src
-                    
-              });
-              
-              file.url    = url;
-              
-*/
-
-              var file        = {};
-              file.type       = typename;
-              file.url        = url;
-              file.path       = path;
-              file.filename   = filename;
-              file.name       = filename;
-              file.title      = title;
-              file.icon       = icon.src;
+              var file        = newfile({url,path,filename});
               
               var result      = await load(file);
               if(result===false){
@@ -648,28 +840,119 @@
         }//ui
         
         
+        save.ui   = async function(url,path,filename){
+        
+              var base          = ui.ftp.base.value;
+              if(!base.endsWith('/')){
+                    base       += '/';
+              }
+              path              = base+path;
+              
+              
+              var file          = newfile({url,path,filename});
+              
+              var blob          = await source();
+              
+              var result        = await save(file,blob);
+              if(result===false){
+                    return;
+              }
+              
+              obj.save.complete(file);
+              
+        }//ui
+        
+        
+  //:
+  
+  
         obj.load    = function(file){return load(file)}   //d
         
         async function load(file){
                                                                                 debug('load');
                                                                                 debug(file);
-              var url         = file.url;
-              var path        = file.path;
-              var filename    = file.filename;
-              var full        = url+path+filename;
+              var url           = file.url;
+              var path          = file.path;
+              var filename      = file.filename;
+              var full          = url+path+filename;
                                                                                 debug('load',full);
-              var result    = await loadfile(full);
+              var result        = await loadfile(full);
+              
               if(result===false){
                     return false;
               }
-              var blob   = result;
               
+              var blob          = result;
               return blob;
               
         }//load
         
         
-        save.ui   = async function(url,path,filename){
+        obj.save    = function(file,blob){return save(file,blob)}   //d
+        
+        async function save(file,blob){
+        
+              var url           = file.url;
+              var path          = file.path;
+              var filename      = file.name;
+              var full          = url+path+filename;
+                                                                                //console.log('save',full);
+              var result        = await savefile(full,blob);
+              if(result===false){
+                    return false;
+              }
+                                                                                //allow containing module to display confirmation
+              //obj.save.complete(file);
+              
+              return true;
+              
+        }//save
+        
+        
+  //:
+  
+  
+        obj.clear   = function(){
+        }//clear
+        
+        
+        obj.export    = function(cur){
+        
+              var file        = {};
+              file.type       = typename;
+              file.path       = cur.url;
+              return file;
+              
+        }//export
+        
+        
+  //:
+  
+  
+        function json_parse(txt){
+        
+              var err;
+              try{
+              
+                    var json    = JSON.parse(txt);
+                    
+              }//try
+              catch(err2){
+              
+                    err   = err2;
+                    
+              }//catch
+              if(err){
+                                                                                console.error(err);
+                    var error   = err.message;
+                    return {error};
+              }
+              return {json};
+              
+        }//json_parse
+        
+        
+        function newfile({url,path,filename}={}){
         
               var title       = `${url}\n${path}\n${filename}`;
               
@@ -707,58 +990,14 @@
               file.icon           = icon.src;
               
               
-              var blob        = await source();
-              
-              var result      = await save(file,blob);
-              if(result===false){
-                    return;
-              }
-              
-              //obj.save.complete ?
-              
-        }//ui
-        
-        
-        obj.save    = function(file,blob){return save(file,blob)}   //d
-        
-        async function save(file,blob){
-        
-              var url         = file.url;
-              var path        = file.path;
-              var filename    = file.name;
-              var full        = url+path+filename;
-                                                                                //console.log('save',full);
-              var result    = await savefile(full,blob);
-              if(result===false){
-                    return false;
-              }
-              
-              obj.save.complete(file);
-              
-              return true;
-              
-        }//save
-        
-        
-        obj.clear   = function(){
-        }//clear
-        
-        
-        obj.export    = function(cur){
-        
-              var file        = {};
-              file.type       = typename;
-              file.path       = cur.url;
               return file;
               
-        }//export
+              
+        }//newfile
         
         
-  //:
-  
-  
         async function loadfile(url){
-        
+                                                                                debug('loadfile');
               var headers     = {mode:'load'};
               
               if(ui['auth-chk'].checked){
@@ -766,71 +1005,87 @@
                     headers.auth    = auth;
               }
               
-              var err;
-              try{
               
-                    var res         = await fetch(url,{headers});
-                    
-              }//try
-              catch(err2){
-              
-                    err   = err2;
-                    
-              }//catch
-              if(err){
-                    alert('ftp-server.loadfile error\n'+err.toString());
-                    return;
+              var {blob,error}    = await send(url,{headers});
+              if(error){
+                                                                                log.red.pin(error);
+                    return {error};
               }
               
-              if(!res.ok){
-                    var txt         = await res.text();
-                    alert('loadfile : '+url+'\n'+txt);
-                    return false;
-              }
-              
-              var blob    = await res.blob();
-              return blob;
+              return {blob};
               
         }//loadfile
         
         
         async function savefile(url,blob){
         
-              var headers   = {mode:'save'};
+              var headers               = {mode:'save'};
               
               if(ui['auth-chk'].checked){
-                    var auth        = ui.auth.value;
-                    headers.auth    = auth;
+                    var auth            = ui.auth.value;
+                    headers.auth        = auth;
               }
               
-              var body      = blob;
+              var body                  = blob;
+              
+              
+              var {blob,error}          = await send(url,{headers,body});
+              if(error){
+                                                                                //log.red.pin(error);
+                    return {error};
+              }
+              var ok                    = await blob.text();
+              return {ok};
+              
+        }//save
+        
+        
+  //:
+  
+  
+        async function send(url,{headers={},body=null}){
+        
+              var opts                  = {};
+              opts.headers              = headers;
+              opts.method               = 'get';
+              if(body){
+                    opts.method         = 'post';
+                    opts.body           = body;
+              }
+                                                                                debug('send',url);
+              filenav.network.show();
               
               var err;
+              
               try{
               
-                    var res       = await fetch(url,{method:'post',headers,body});
+                    var res             = await fetch(url,opts);
                     
-              }
+              }//try
               catch(err2){
               
-                    err   = err2;
+                    err                 = err2;
                     
-              }
+              }//catch
+              
               if(err){
-                    alert('ftp-server.savefile error\n'+err.toString());
-                    return;
+                                                                                console.error(err);
+                    var error           = err.message;
+                    filenav.network.hide();
+                    return {error};
               }
               
               if(!res.ok){
-                    var txt       = await res.text();
-                    alert('savefile : '+url+'\n'+txt);
-                    return false;
+                    var error           = await res.text();
+                    filenav.network.hide();
+                    return {error};
               }
               
-              var blob    = await res.blob();
-              return blob;
+              var blob                  = await res.blob();
+              filenav.network.hide();
+              return {blob};
               
-        }//save
+        }//send
         
         
   //:
@@ -856,9 +1111,7 @@
         
         
         function build(url,cwd){
-        
-              console.log(cwd);
-              
+                                                                                console.log(cwd);
               var p       = new URL(url);
               var url2    = p.protocol+'//'+p.host+cwd;
               return url2;
@@ -980,6 +1233,8 @@
   //:
   
   
+/*
+
         function debug(...args){
         
               if(!df && !obj.df)return;
@@ -992,19 +1247,20 @@
               
         }//debug
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+*/
+
+
+
+
+
+
+
+
+
   return obj;
   
-})//ftp_server
+//ftp_server
+})
 
       </script>
       
