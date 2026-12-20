@@ -876,13 +876,12 @@
               var filename      = file.filename;
               var full          = url+path+filename;
                                                                                 debug('load',full);
-              var result        = await loadfile(full);
+              var {blob,error}  = await loadfile(full);
               
-              if(result===false){
+              if(error){
                     return false;
               }
               
-              var blob          = result;
               return blob;
               
         }//load
